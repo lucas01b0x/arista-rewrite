@@ -63,8 +63,17 @@
 			id: event.id,
 			title: event.signupStatus ? "[Sign-Ups Closed] " + event.name + " (" + event.signed_up.length + "/" + event.intendedVolunteers + " Volunteers)"  : event.name + " (" + event.signed_up.length + "/" + event.intendedVolunteers + " Volunteers)",
 			start: event.start_time,
-			end: event.end_time
-		};
+			end: event.end_time,
+			backgroundColor: 
+				event.place === "In Stuy" ? "#A78BFA" :
+  				event.place === "Queens" ? "#60A5FA" :
+				event.place === "Manhattan" ? "#34D399" :
+				event.place === "Brooklyn" ? "#F472B6" :
+				event.place === "Bronx" ? "#FBBF24" :
+				event.place === "Staten Island" ? "#F87171" :
+				event.place === "Other" ? "#9CA3AF" :
+  				"#CBD5E1"
+};
 	}
 </script>
 
@@ -103,6 +112,23 @@
 			<option value="Staten Island">Staten Island</option>
 			<option value="Other">Other</option>
 		</select>
+	</div>
+
+	<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs items-center">
+		{#each [
+			{ place: "In Stuy", color: "#A78BFA" },
+			{ place: "Queens", color: "#60A5FA" },
+			{ place: "Manhattan", color: "#34D399" },
+			{ place: "Brooklyn", color: "#F472B6" },
+			{ place: "Bronx", color: "#FBBF24" },
+			{ place: "Staten Island", color: "#F87171" },
+			{ place: "Other", color: "#9CA3AF" },
+		] as { place, color }}
+			<div class="flex items-center gap-1">
+				<span class="inline-block w-3 h-3 rounded-full" style="background-color: {color}"></span>
+				<span>{place}</span>
+			</div>
+		{/each}
 	</div>
 
 </div>
